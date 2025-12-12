@@ -17,20 +17,15 @@ const handleAddJob = (job) => {
   setJobs([{ id: nextId, ...job }, ...jobs]);
   setNextId(nextId + 1);
 };
-
-
-  // ✅ Delete Job
   const handleDelete = (id) => {
     setJobs(jobs.filter((job) => job.id !== id));
   };
 
-  // ✅ Open Update Form
   const handleUpdate = (id) => {
     const job = jobs.find((j) => j.id === id);
     setEditingJob(job);
   };
 
-  // ✅ Find Job by ID
   const handleFind = (id) => {
     const job = jobs.find((job) => job.id === id);
     if (job) {
@@ -50,8 +45,6 @@ const handleAddJob = (job) => {
         <Sidebar selected={selected} onSelect={setSelected} />
 
         <div style={{ flex: 1, padding: "2rem" }}>
-
-          {/* ✅ Update Form */}
           {editingJob && (
             <div
               style={{
@@ -138,7 +131,6 @@ const handleAddJob = (job) => {
             </div>
           )}
 
-          {/* ✅ Banner */}
           <div
             style={{
               background: "linear-gradient(90deg, #6366f1, #8b5cf6)",
@@ -159,7 +151,6 @@ const handleAddJob = (job) => {
             </p>
           </div>
 
-          {/* ✅ ONLY show Find Job by ID on LIST page */}
           {selected === "list" && (
             <div
               style={{
@@ -195,7 +186,6 @@ const handleAddJob = (job) => {
             </div>
           )}
 
-          {/* ✅ Page Switch */}
           {selected === "post" && <JobForm onAddJob={handleAddJob} />}
 
           {selected === "list" && (
